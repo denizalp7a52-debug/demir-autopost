@@ -131,6 +131,8 @@ def ig_publish(item):
     params = {"access_token": ig_token()}
     if item["kind"] == "reel":
         params.update(media_type="REELS", video_url=media_url(item["image"]), caption=item["caption"], share_to_feed="true")
+        if item.get("cover"):
+            params["cover_url"] = media_url(item["cover"])   # özel Reels kapağı
     else:
         params["image_url"] = media_url(item["image"])
     if item["kind"] == "story":
